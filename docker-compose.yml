@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  backend:
+    build: "C:/Users/91984/OneDrive/Desktop/Employee-management-system-1/Employee-management-system-1"
+    container_name: employee_backend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mysql-db
+
+  frontend:
+    build: "C:/Users/91984/OneDrive/Desktop/employee_frontend/employee_frontend"
+    container_name: employee_frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+  mysql-db:  # ✅ Correct indentation (should not be inside `frontend`)
+    image: mysql:latest
+    container_name: mysql-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: "Pravallika@09"
+      MYSQL_DATABASE: employee_attendance
+    ports:
+      - "3307:3306"  # Change host port to 3307 to avoid conflicts
